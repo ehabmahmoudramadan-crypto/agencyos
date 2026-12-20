@@ -21,7 +21,9 @@ jobs:
       - name: Unpack site
         run: |
           mkdir -p _site
-          tar -xzf site.tar.gz -C _site
+          ARCHIVE=$(ls -1t site.tar*.gz | head -n 1)
+          echo "Unpacking $ARCHIVE"
+          tar -xzf "$ARCHIVE" -C _site
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
